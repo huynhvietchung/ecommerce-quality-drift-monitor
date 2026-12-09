@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Bỏ qua dữ liệu lớn và trọng số mô hình
+data/raw/*
+data/processed/*
+models/*
+!data/**/.gitkeep
