@@ -49,58 +49,90 @@ class TGDDReviewCrawler:
 
         return parsed_reviews
 
-    def crawl_product(self, product_id: str, product_name: str, base_url:str, max_pages: int = 10) -> pd.DataFrame:
+    def crawl_product(self, product_id: str, product_name: str, base_url: str, max_pages: int = 10) -> list[dict]:
         all_reviews = []
-        seen_ids= set()
+        seen_ids = set()
+        
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=self.headless)
             page = browser.new_page(user_agent=self.user_agent)
 
-            for page_num in range(1, max_pages + 1):
-                url = f"{base_url}?page={page_num}"
-                print(f"[{product_name}] Đang tải trang {page_num}/{max_pages}...")           
-                try:
-                    page.goto(url, wait_until="networkidle", timeout=45000)
-                    time.sleep(1.5)
+            try:
+                print(f"[{product_name}] Đang mở trang đánh giá...")
+                page.goto(base_url, wait_until="networkidle", timeout=45000)
+                time.sleep(2.0)
+
+                for page_num in range(1, max_pages + 1):
+                    print(f"[{product_name}] Đang xử lý trang {page_num}/{max_pages}...")
+                    if page_num > 1:
+                        next_btn = page.locator("div.mt-16px button:text-is('»')")
+            
+                        if next_btn.count() == 0 or "hidden" in (next_btn.first.get_attribute("class") or ""):
+                            print(f"[{product_name}] Đã đến trang cuối cùng.")
+                            break
+                            
+                        next_btn.first.scroll_into_view_if_needed()
+                        next_btn.first.click()
+                        time.sleep(random.uniform(2.0, 3.0)) 
+
                     html = page.content()
-                    review= self.conv_html(html, product_id, product_name)
-                    new_reviews= [r for r in review if r["review_id"] not in seen_ids]
+                    reviews = self.conv_html(html, product_id, product_name)
+                    new_reviews = [r for r in reviews if r["review_id"] not in seen_ids]
+
                     if not new_reviews:
                         print(f"[{product_name}] Không còn bình luận mới, dừng lại.")
                         break
+
                     for r in new_reviews:
-                            seen_ids.add(r["review_id"])
+                        seen_ids.add(r["review_id"])
                     all_reviews.extend(new_reviews)
                     print(f"   -> Lấy thêm {len(new_reviews)} bình luận (Tổng: {len(all_reviews)})")
-                    time.sleep(random.uniform(1.5, 3.0))
-                    
-                except Exception as e:
-                    print(f"[{product_name}] Lỗi khi tải trang {page_num}: {e}")
-                    break
-            browser.close()
+
+            except Exception as e:
+                print(f"[{product_name}] Lỗi khi thu thập dữ liệu: {e}")
+            finally:
+                browser.close()
+
         return all_reviews
-        return pd.DataFrame(all_reviews)
     
 if __name__ == "__main__":
     TARGET_PRODUCT_ID = [
         {
-            "product_id": "tgdd_a57",
-            "product_name": "Samsung Galaxy A57 5G",
-            "url": "https://www.thegioididong.com/dtdd/samsung-galaxy-a57-12gb-256gb/danh-gia",
-            "max_pages": 10
+            "product_id": "tgdd_ip18pm",
+            "product_name": "iPhone 18 Pro Max",
+            "url": "https://www.thegioididong.com/dtdd/iphone-18-pro-max/danh-gia",
+            "max_pages": 50
         },
         {
-            "product_id": "tgdd_jf83",
-            "product_name": "Quat de ban AVA+ JF83",
-            "url": "https://www.thegioididong.com/quat-mini/quat-de-ban-ava-jf83/danh-gia",
-            "max_pages": 10
+            "product_id": "tgdd_ip17pm",
+            "product_name": "iPhone 17 Pro Max",
+            "url": "https://www.thegioididong.com/dtdd/iphone-17-pro-max/danh-gia",
+            "max_pages": 50
         },
         {
-            "product_id": "tgdd_aws11",
-            "product_name": "Apple Watch Series 11 GPS 42mm",
-            "url": "https://www.thegioididong.com/dong-ho-thong-minh/apple-watch-series-11-42mm-vien-nhom-day-the-thao/danh-gia",
-            "max_pages": 10
-        }
+            "product_id": "tgdd_ip16",
+            "product_name": "iPhone 16",
+            "url": "https://www.thegioididong.com/dtdd/iphone-16/danh-gia",
+            "max_pages": 50
+        },
+        {
+            "product_id": "tgdd_ip15",
+            "product_name": "iPhone 15",
+            "url": "https://www.thegioididong.com/dtdd/iphone-15/danh-gia",
+            "max_pages": 50
+        },
+        {
+            "product_id": "tgdd_ip14",
+            "product_name": "iPhone 14",
+            "url": "https://www.thegioididong.com/dtdd/iphone-14/danh-gia",
+            "max_pages": 50
+        },        
+        {
+            "product_id": "tgdd_ip13",
+            "product_name": "iPhone 13",
+            "url": "https://www.thegioididong.com/dtdd/iphone-13/danh-gia",
+            "max_pages": 50
+        },
     ]
     
     crawler = TGDDReviewCrawler(headless=True)
