@@ -133,6 +133,48 @@ if __name__ == "__main__":
             "url": "https://www.thegioididong.com/dtdd/iphone-13/danh-gia",
             "max_pages": 50
         },
+        {
+            "product_id": "tgdd_sac_du_phong_polymer_20000mah_10_5w_ava_plus_q7",
+            "product_name": "sac dự phòng polymer 20000mah 10.5w ava plus q7",
+            "url": "https://www.thegioididong.com/sac-dtdd/pin-sac-du-phong-polymer-20000mah-10-5w-ava-plus-q7/danh-gia",
+            "max_pages": 50
+        },
+        {
+            "product_id": "tgdd_sac_du_phong_polymer_10000mah_ava_ds808a",
+            "product_name": "sac dự phòng polymer 10000mah ava ds808a",
+            "url": "https://www.thegioididong.com/sac-dtdd/pin-sac-du-phong-polymer-10000mah-ava-ds808a/danh-gia",
+            "max_pages": 50
+        },       
+        {
+            "product_id": "tgdd_pin_sac_du_phong_polymer_10000mah_type_c_15w_ava_jp399",
+            "product_name": "pin sạc dự phòng polymer 10000mah type c 15w ava jp399",
+            "url": "https://www.thegioididong.com/sac-dtdd/pin-sac-du-phong-polymer-10000mah-type-c-15w-ava-jp399/danh-gia",
+            "max_pages": 50
+        },
+        {
+            "product_id": "tgdd_pin_sac_du_phong_polymer_10000mah_type_c_15w_ava_ds608a",
+            "product_name": "pin sạc dự phòng polymer 10000mah type c 15w ava ds608a",
+            "url": "https://www.thegioididong.com/sac-dtdd/pin-sac-du-phong-10000mah-type-c-15w-ava-ds608a/danh-gia",
+            "max_pages": 50
+        },
+        {
+            "product_id": "tgdd_tai_nghe_bluetooth_true_wireless_xiaomi_redmi_buds_6_play",
+            "product_name": "tai nghe bluetooth true wireless xiaomi redmi buds 6 play",
+            "url": "https://www.thegioididong.com/tai-nghe/tai-nghe-bluetooth-true-wireless-xiaomi-redmi-buds-6-play/danh-gia",
+            "max_pages": 50
+        },        
+        {
+            "product_id": "tgdd_tai_nghe_bluetooth_true_wireless_ava_go_f25",
+            "product_name": "tai nghe bluetooth true wireless ava go f25",
+            "url": "https://www.thegioididong.com/tai-nghe/tai-nghe-bluetooth-true-wireless-ava-go-f25/danh-gia",
+            "max_pages": 50
+        },       
+        {
+            "product_id": "tgdd_tai_nghe_bluetooth_true_wireless_ava_freego_pt52",
+            "product_name": "tai nghe bluetooth true wireless ava freego pt52",
+            "url": "https://www.thegioididong.com/tai-nghe/tai-nghe-bluetooth-true-wireless-ava-freego-pt52/danh-gia",
+            "max_pages": 50
+        },        
     ]
     
     crawler = TGDDReviewCrawler(headless=True)
